@@ -46,11 +46,17 @@
                             To know more about us, and to keep posted on the latest information, follow us on your favourite social media.
                         </p>
                         <div class="flex gap-10">
-                            @foreach($social_media as $social)
-                                <a href="{{ $social->link }}" target="_blank" class="hover:opacity-75">
-                                    @svg("phosphor-{$social->icon}", "h-6 w-6 relative z-10")
-                                </a>
-                            @endforeach
+
+                            
+                            @if( $organization->socialMediaPages )
+                                @foreach($organization->socialMediaPages as $social)
+                                    <a href="{{ $social->url }}" target="_blank" class="hover:opacity-75">
+                                        {{-- {{$social->platform}} --}}
+                                        @svg("phosphor-{$social->platform->value}-logo", "h-6 w-6 relative z-10")
+                                    </a>
+                                @endforeach
+                            @endif
+                            
                         </div>
                     </div>
                 </div>
