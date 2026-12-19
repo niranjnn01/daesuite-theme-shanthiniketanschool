@@ -1,8 +1,8 @@
 
 @if ($attributes->get('page_heading'))
     <div {{ $attributes->merge(['class' => 'py-8']) }}>
-        <h1 class="text-3xl font-brand font-bold text-center">
+        <x-headings.one class="font-brand">
             {{ $attributes->get('page_heading') }}
-        </h1>
+        </x-headings.one>
     </div>
 @endif
